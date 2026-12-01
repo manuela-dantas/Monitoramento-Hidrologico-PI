@@ -278,6 +278,8 @@ erDiagram
     }
 ```
 
+![Modelo entidade-relacionamento conceitual](docs/mer-conceitual.svg)
+
 ### Conceitos usados
 
 | Conceito | Como aparece no projeto |
