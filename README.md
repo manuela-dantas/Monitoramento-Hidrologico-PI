@@ -255,20 +255,27 @@ Exemplo de consulta: `GET /api/stations/EST-01/quality?metric=rain&hours=12`
 
 ## Banco de dados
 
-```text
-┌────────────────────────┐          ┌──────────────────────────────────┐
-│ stations               │          │ observations                     │
-├────────────────────────┤ 1     N  ├──────────────────────────────────┤
-│ id (PK, texto)         │◄─────────│ id (PK, inteiro)                 │
-│ name                   │          │ station_id (FK → stations.id)    │
-│ river                  │          │ metric  ('level' | 'rain')       │
-│ municipality           │          │ observed_at (data/hora UTC)      │
-│ active                 │          │ value                            │
-└────────────────────────┘          │ unit    ('m' | 'mm/h')           │
-                                    │ source  ('synthetic')            │
-                                    │ UNIQUE(station_id, metric,       │
-                                    │        observed_at)              │
-                                    └──────────────────────────────────┘
+```mermaid
+erDiagram
+    STATIONS ||--o{ OBSERVATIONS : "possui"
+
+    STATIONS {
+        text id PK "ex: EST-01"
+        text name
+        text river
+        text municipality
+        boolean active
+    }
+
+    OBSERVATIONS {
+        int id PK "autoincremental"
+        text station_id FK "referencia stations.id"
+        text metric "level ou rain"
+        datetime observed_at "UTC"
+        float value
+        text unit "m ou mm/h"
+        text source "synthetic"
+    }
 ```
 
 ### Conceitos usados
