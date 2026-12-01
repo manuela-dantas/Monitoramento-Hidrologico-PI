@@ -255,6 +255,16 @@ Exemplo de consulta: `GET /api/stations/EST-01/quality?metric=rain&hours=12`
 
 ## Banco de dados
 
+### Modelo conceitual (MER)
+
+Entidades, atributos e cardinalidades, sem detalhes de implementação.
+
+![Modelo entidade-relacionamento conceitual](docs/mer-conceitual.svg)
+
+### Modelo lógico
+
+Tabelas, chaves primárias (PK) e chaves estrangeiras (FK) como ficam no banco.
+
 ```mermaid
 erDiagram
     STATIONS ||--o{ OBSERVATIONS : "possui"
@@ -277,8 +287,6 @@ erDiagram
         text source "synthetic"
     }
 ```
-
-![Modelo entidade-relacionamento conceitual](docs/mer-conceitual.svg)
 
 ### Conceitos usados
 
